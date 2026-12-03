@@ -1,4 +1,51 @@
-# Legacy Pearl Engine — starter 0.1.0
-Client-only Fabric mod for Minecraft 1.21.11. Press P to open settings (rebind in Controls). Shows horizontal direction toward up to three newest observed pearls. Purple = in flight, yellow = estimated disappearance location, not a confirmed collision. The server may not expose ownership; unknown pearls can be hidden, but may include your own when enabled. No trajectory physics prediction or exact teleport confirmation. Only use on servers that permit this HUD.
+# Legacy Pearl Engine
 
-Build using the supplied GitHub Actions workflow (Java 21, Gradle 9.2.1). The output is `build/libs/legacy-pearl-engine-0.1.0.jar`. Install Fabric Loader 0.18.2 or newer and Fabric API for 1.21.11. Source is an uncompiled starter; verify Actions and test locally before distributing.
+A lightweight, fully customizable 360° ender pearl tracking HUD for Minecraft Fabric.
+
+## Features
+
+- Track up to three ender pearls simultaneously.
+- Customizable directional indicators.
+- Interactive color wheel and HEX color support.
+- Adjustable circle radius and arrow size.
+- Separate colors for active and landed pearls.
+- Configurable landing indicator duration.
+- Optional circle visibility.
+- Modern black and gold settings interface.
+- Live HUD preview.
+
+## Requirements
+
+- Minecraft 1.21.11
+- Fabric Loader 0.18.2 or newer
+- Fabric API
+- Java 21
+
+## Installation
+
+1. Download the latest release.
+2. Install Fabric and Fabric API.
+3. Place the downloaded JAR in your Minecraft mods folder.
+4. Launch Minecraft.
+
+Press P to open the settings menu.
+
+## Community & Support
+
+Join our official Discord community for support,
+suggestions, updates and Minecraft PvP.
+
+https://discord.gg/1989xcpvp
+
+## Compatibility
+
+Pearl ownership and landing positions may be estimated
+based on available client-side information.
+
+Only use this mod on servers that permit pearl tracking HUDs.
+
+## License
+
+Copyright (c) 2026 testmaster7.
+
+All Rights Reserved. See LICENSE for details.
