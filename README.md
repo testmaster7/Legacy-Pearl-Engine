@@ -1,4 +1,6 @@
-# Legacy Pearl Engine
+# Legacy Pearl Engine for Minecraft 1.21
+
+**[Download the Fabric 1.21 JAR](https://github.com/testmaster7/Legacy-Pearl-Engine/raw/refs/heads/mc-1.21/downloads/legacy-pearl-engine-0.1.0-mc1.21.jar)**
 
 A lightweight, fully customizable 360° ender pearl tracking HUD for Minecraft Fabric.
 
@@ -23,12 +25,12 @@ A lightweight, fully customizable 360° ender pearl tracking HUD for Minecraft F
 
 ## Installation
 
-1. Download legacy-pearl-engine-0.1.0+1.21.jar from the mc-1.21 build.
+1. Download the JAR above for Minecraft 1.21.
 2. Install Fabric and Fabric API.
 3. Place the downloaded JAR in your Minecraft mods folder.
 4. Launch Minecraft.
 
-Press P to open the settings menu.
+Press P to open the settings menu. This version saves to `config/legacy-pearl-engine-1.21.json` separately from 1.21.11.
 
 ## Community & Support
 
