@@ -1,6 +1,5 @@
 package dev.legacypearl;
 
-import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.TextFieldWidget;
@@ -111,10 +110,10 @@ final class PearlScreen extends Screen {
             case 5->{brightness=(float)Math.clamp(1-(y-BY)/(BH-1),0,1);applyHsb();}
         }
     }
-    @Override public boolean mouseClicked(Click click,boolean doubled){
-        if(click.button()!=0)return super.mouseClicked(click,doubled);
-        double x=click.x()-left,y=click.y()-top;PearlConfig p=cfg();
-        if(hit(x,y,301,169,65,15))return super.mouseClicked(click,doubled);
+    @Override public boolean mouseClicked(double mouseX,double mouseY,int button){
+        if(button!=0)return super.mouseClicked(mouseX,mouseY,button);
+        double x=mouseX-left,y=mouseY-top;PearlConfig p=cfg();
+        if(hit(x,y,301,169,65,15))return super.mouseClicked(mouseX,mouseY,button);
         hex.setFocused(false);
         if(hit(x,y,14,44,172,17)){p.enabled=!p.enabled;return true;}
         if(hit(x,y,14,63,172,17)){p.circle=!p.circle;return true;}
@@ -125,10 +124,10 @@ final class PearlScreen extends Screen {
         if(hit(x,y,BX-3,BY-2,16,BH+4)){dragging=5;updateDrag(x,y);return true;}
         if(hit(x,y,14,221,78,17)){PearlClient.config=new PearlConfig();loadHsb();syncHex();return true;}
         if(hit(x,y,298,221,78,17)){close();return true;}
-        return super.mouseClicked(click,doubled);
+        return super.mouseClicked(mouseX,mouseY,button);
     }
-    @Override public boolean mouseDragged(Click click,double dx,double dy){if(dragging>=0){updateDrag(click.x()-left,click.y()-top);return true;}return super.mouseDragged(click,dx,dy);}
-    @Override public boolean mouseReleased(Click click){if(dragging>=0){dragging=-1;return true;}return super.mouseReleased(click);}
+    @Override public boolean mouseDragged(double mouseX,double mouseY,int button,double dx,double dy){if(dragging>=0){updateDrag(mouseX-left,mouseY-top);return true;}return super.mouseDragged(mouseX,mouseY,button,dx,dy);}
+    @Override public boolean mouseReleased(double mouseX,double mouseY,int button){if(dragging>=0){dragging=-1;return true;}return super.mouseReleased(mouseX,mouseY,button);}
     @Override public boolean shouldPause(){return false;}
     @Override public void close(){PearlClient.config.save();if(client!=null)client.setScreen(null);}
 }

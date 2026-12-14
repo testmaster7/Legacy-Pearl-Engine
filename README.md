@@ -16,14 +16,14 @@ A lightweight, fully customizable 360° ender pearl tracking HUD for Minecraft F
 
 ## Requirements
 
-- Minecraft 1.21.11
+- Minecraft 1.21
 - Fabric Loader 0.18.2 or newer
 - Fabric API
 - Java 21
 
 ## Installation
 
-1. Download the latest release.
+1. Download legacy-pearl-engine-0.1.0+1.21.jar from the mc-1.21 build.
 2. Install Fabric and Fabric API.
 3. Place the downloaded JAR in your Minecraft mods folder.
 4. Launch Minecraft.

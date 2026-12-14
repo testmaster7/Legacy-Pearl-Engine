@@ -26,6 +26,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: legacy-pearl-engine-1.21.11
-          path: build/libs/legacy-pearl-engine-0.1.0.jar
+          name: legacy-pearl-engine-1.21
+          path: build/libs/legacy-pearl-engine-0.1.0+1.21.jar
           if-no-files-found: error

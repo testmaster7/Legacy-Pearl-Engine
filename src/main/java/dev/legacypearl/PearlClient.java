@@ -3,15 +3,13 @@ package dev.legacypearl;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
-import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 import java.util.*;
 
@@ -30,9 +28,9 @@ public final class PearlClient implements ClientModInitializer {
     @Override public void onInitializeClient() {
         config = PearlConfig.load();
         settings = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.legacy_pearl_engine.settings", GLFW.GLFW_KEY_P,
-                KeyBinding.Category.create(Identifier.of("legacy_pearl_engine", "controls"))));
+                "key.category.legacy_pearl_engine.controls"));
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.of("legacy_pearl_engine", "direction"), (ctx, counter) -> render(ctx));
+        HudRenderCallback.EVENT.register((ctx, counter) -> render(ctx));
     }
     private void tick(MinecraftClient client) {
         while (settings.wasPressed()) {
@@ -58,7 +56,7 @@ public final class PearlClient implements ClientModInitializer {
     }
     private void render(DrawContext ctx) {
         MinecraftClient c = MinecraftClient.getInstance();
-        if (!config.enabled || c.player == null || c.currentScreen != null || tracks.isEmpty()) return;
+        if (c.options.hudHidden || !config.enabled || c.player == null || c.currentScreen != null || tracks.isEmpty()) return;
         int x = ctx.getScaledWindowWidth()/2, y = ctx.getScaledWindowHeight()/2;
         List<Track> list = new ArrayList<>(tracks.values());
         list.sort(Comparator.comparingLong((Track t) -> t.order).reversed());

@@ -8,7 +8,7 @@ import java.nio.file.Path;
 
 final class PearlConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("legacy-pearl-engine.json");
+    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("legacy-pearl-engine-1.21.json");
     boolean enabled = true, circle = true, includeUnknown = true;
     int radius = 32, arrowSize = 6, maxPearls = 3;
     double seconds = 2.5;
