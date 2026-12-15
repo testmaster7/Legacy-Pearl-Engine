@@ -1,51 +1,17 @@
-# Legacy Pearl Engine
+# Legacy Pearl Engine · Fabric 26.3
 
-A lightweight, fully customizable 360° ender pearl tracking HUD for Minecraft Fabric.
+[Download legacy-pearl-engine-0.1.0+26.3.jar](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v0.1.0-mc26.3/legacy-pearl-engine-0.1.0%2B26.3.jar) · [Discord](https://discord.gg/1989xcpvp) · [Other releases](https://github.com/testmaster7/Legacy-Pearl-Engine/releases)
 
-## Features
+A fully customizable 360-degree ender pearl tracking HUD for Minecraft Fabric.
 
-- Track up to three ender pearls simultaneously.
-- Customizable directional indicators.
-- Interactive color wheel and HEX color support.
-- Adjustable circle radius and arrow size.
-- Separate colors for active and landed pearls.
-- Configurable landing indicator duration.
-- Optional circle visibility.
-- Modern black and gold settings interface.
-- Live HUD preview.
+P opens pearl settings.
 
-## Requirements
+## Install
 
-- Minecraft 1.21.11
-- Fabric Loader 0.18.2 or newer
-- Fabric API
-- Java 21
+Use Minecraft Java 26.3, Java 25, Fabric Loader 0.20.1 or newer and [Fabric API for 26.3](https://modrinth.com/mod/fabric-api/versions?g=26.3&l=fabric). Place the matching JAR and Fabric API in the profile's mods folder. Keep one version per mod. Rebind overlapping shortcuts under Controls.
 
-## Installation
+## Build
 
-1. Download the latest release.
-2. Install Fabric and Fabric API.
-3. Place the downloaded JAR in your Minecraft mods folder.
-4. Launch Minecraft.
+Run `python3 build.py` with JDK 25, Python 3.10+ and curl. The script checks dependency hashes and writes the client JAR to `build/`. The Linux launch check uses Xvfb and a separate test-only entrypoint.
 
-Press P to open the settings menu.
-
-## Community & Support
-
-Join our official Discord community for support,
-suggestions, updates and Minecraft PvP.
-
-https://discord.gg/1989xcpvp
-
-## Compatibility
-
-Pearl ownership and landing positions may be estimated
-based on available client-side information.
-
-Only use this mod on servers that permit pearl tracking HUDs.
-
-## License
-
-Copyright (c) 2026 testmaster7.
-
-All Rights Reserved. See LICENSE for details.
+26.3 port by testmaster7. [Original source](https://github.com/testmaster7/Legacy-Pearl-Engine/tree/35a38378a00cdd761c6ef0a7709eef1d825e969c)

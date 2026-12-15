@@ -1,10 +1,10 @@
 package dev.legacypearl;
 
-import net.minecraft.client.gui.Click;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.TextFieldWidget;
-import net.minecraft.text.Text;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.network.chat.Component;
 import java.awt.Color;
 import java.util.Locale;
 
@@ -15,12 +15,12 @@ final class PearlScreen extends Screen {
     private int left, top, selected=0, dragging=-1;
     private float hue,sat,brightness;
     private boolean syncing;
-    private TextFieldWidget hex;
+    private EditBox hex;
     private static final String[] NAMES={"In flight","Landed","Circle"};
     private static final int R=28, WX=238,WY=173,BX=278,BY=145,BH=56;
     private final int[][] wheel=new int[2*R+1][2*R+1];
 
-    PearlScreen(){super(Text.literal("Legacy Pearl Engine"));
+    PearlScreen(){super(Component.literal("Legacy Pearl Engine"));
         for(int y=-R;y<=R;y+=2) for(int x=-R;x<=R;x+=2){
             double d=Math.hypot(x,y); if(d>R)continue;
             float h=(float)((Math.atan2(y,x)/(2*Math.PI)+1)%1);
@@ -29,38 +29,38 @@ final class PearlScreen extends Screen {
     }
     @Override protected void init(){
         left=(width-W)/2;top=(height-H)/2;dragging=-1;
-        hex=new TextFieldWidget(textRenderer,left+301,top+169,65,15,Text.literal("HEX color"));
+        hex=new EditBox(font,left+301,top+169,65,15,Component.literal("HEX color"));
         hex.setMaxLength(7);
-        hex.setChangedListener(s->{if(!syncing && s.matches("#?[0-9a-fA-F]{6}")){
+        hex.setResponder(s->{if(!syncing && s.matches("#?[0-9a-fA-F]{6}")){
             setColor(Integer.parseInt(s.replace("#",""),16));loadHsb();
         }});
-        addDrawableChild(hex);loadHsb();syncHex();
+        addRenderableWidget(hex);loadHsb();syncHex();
     }
     private PearlConfig cfg(){return PearlClient.config;}
     private int color(){return switch(selected){case 0->cfg().active;case 1->cfg().landed;default->cfg().ring;};}
     private void setColor(int c){c&=0xffffff;switch(selected){case 0->cfg().active=c;case 1->cfg().landed=c;default->cfg().ring=c;}}
     private void loadHsb(){int c=color();float[] h=Color.RGBtoHSB(c>>16&255,c>>8&255,c&255,null);hue=h[0];sat=h[1];brightness=h[2];}
-    private void syncHex(){syncing=true;hex.setText(String.format(Locale.ROOT,"#%06X",color()));syncing=false;}
+    private void syncHex(){syncing=true;hex.setValue(String.format(Locale.ROOT,"#%06X",color()));syncing=false;}
     private void applyHsb(){setColor(Color.HSBtoRGB(hue,sat,brightness));syncHex();}
     private int rgb(int c){return 0xff000000|c;}
-    private void fill(DrawContext c,int x,int y,int w,int h,int col){if(w>0&&h>0)c.fill(left+x,top+y,left+x+w,top+y+h,col);}
-    private void rounded(DrawContext c,int x,int y,int w,int h,int col){
+    private void fill(GuiGraphicsExtractor c,int x,int y,int w,int h,int col){if(w>0&&h>0)c.fill(left+x,top+y,left+x+w,top+y+h,col);}
+    private void rounded(GuiGraphicsExtractor c,int x,int y,int w,int h,int col){
         fill(c,x+2,y,w-4,h,col);fill(c,x,y+2,2,h-4,col);fill(c,x+w-2,y+2,2,h-4,col);
         fill(c,x+1,y+1,1,1,col);fill(c,x+w-2,y+1,1,1,col);fill(c,x+1,y+h-2,1,1,col);fill(c,x+w-2,y+h-2,1,1,col);
     }
-    private void text(DrawContext c,String s,int x,int y,int col){c.drawTextWithShadow(textRenderer,s,left+x,top+y,col);}
-    private void centered(DrawContext c,String s,int x,int y,int col){c.drawCenteredTextWithShadow(textRenderer,s,left+x,top+y,col);}
+    private void text(GuiGraphicsExtractor c,String s,int x,int y,int col){c.text(font,s,left+x,top+y,col);}
+    private void centered(GuiGraphicsExtractor c,String s,int x,int y,int col){c.centeredText(font,s,left+x,top+y,col);}
     private boolean hit(double x,double y,int bx,int by,int w,int h){return x>=bx&&x<bx+w&&y>=by&&y<by+h;}
-    private void toggle(DrawContext c,String name,int y,boolean on){
+    private void toggle(GuiGraphicsExtractor c,String name,int y,boolean on){
         rounded(c,14,y,172,17,CARD);text(c,name,20,y+5,WHITE);
         rounded(c,155,y+3,25,11,on?GOLD:TRACK);rounded(c,on?169:157,y+4,9,9,on?0xff292319:WHITE);
     }
-    private void slider(DrawContext c,String name,String val,int y,double fraction){
-        text(c,name,20,y,WHITE);text(c,val,180-textRenderer.getWidth(val),y,MUTED);
+    private void slider(GuiGraphicsExtractor c,String name,String val,int y,double fraction){
+        text(c,name,20,y,WHITE);text(c,val,180-font.width(val),y,MUTED);
         rounded(c,20,y+13,160,4,TRACK);int n=(int)Math.round(160*fraction);
         fill(c,21,y+14,Math.max(0,n-1),2,GOLD);rounded(c,17+n,y+11,6,8,WHITE);
     }
-    @Override public void render(DrawContext c,int mouseX,int mouseY,float delta){
+    @Override public void extractRenderState(GuiGraphicsExtractor c,int mouseX,int mouseY,float delta){
         c.fill(0,0,width,height,0xd907080c);
         rounded(c,0,0,W,H,PANEL);fill(c,3,0,W-6,1,GOLD);
         text(c,"LEGACY PEARL ENGINE",14,10,GOLD);text(c,"SETTINGS",328,10,MUTED);
@@ -98,7 +98,7 @@ final class PearlScreen extends Screen {
         fill(c,14,214,W-28,1,TRACK);
         rounded(c,14,221,78,17,hit(mouseX-left,mouseY-top,14,221,78,17)?TRACK:CARD);centered(c,"Reset",53,226,WHITE);
         rounded(c,298,221,78,17,hit(mouseX-left,mouseY-top,298,221,78,17)?0xfff2d598:GOLD);centered(c,"Done",337,226,0xff211b13);
-        super.render(c,mouseX,mouseY,delta);
+        super.extractRenderState(c,mouseX,mouseY,delta);
     }
     private void updateDrag(double x,double y){
         PearlConfig p=cfg();double f=Math.clamp((x-20)/160.0,0,1);
@@ -111,8 +111,8 @@ final class PearlScreen extends Screen {
             case 5->{brightness=(float)Math.clamp(1-(y-BY)/(BH-1),0,1);applyHsb();}
         }
     }
-    @Override public boolean mouseClicked(Click click,boolean doubled){
-        if(click.button()!=0)return super.mouseClicked(click,doubled);
+    @Override public boolean mouseClicked(MouseButtonEvent click,boolean doubled){
+        if(click.button()!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT)return super.mouseClicked(click,doubled);
         double x=click.x()-left,y=click.y()-top;PearlConfig p=cfg();
         if(hit(x,y,301,169,65,15))return super.mouseClicked(click,doubled);
         hex.setFocused(false);
@@ -124,11 +124,11 @@ final class PearlScreen extends Screen {
         if(Math.hypot(x-WX,y-WY)<=R+2){dragging=4;updateDrag(x,y);return true;}
         if(hit(x,y,BX-3,BY-2,16,BH+4)){dragging=5;updateDrag(x,y);return true;}
         if(hit(x,y,14,221,78,17)){PearlClient.config=new PearlConfig();loadHsb();syncHex();return true;}
-        if(hit(x,y,298,221,78,17)){close();return true;}
+        if(hit(x,y,298,221,78,17)){onClose();return true;}
         return super.mouseClicked(click,doubled);
     }
-    @Override public boolean mouseDragged(Click click,double dx,double dy){if(dragging>=0){updateDrag(click.x()-left,click.y()-top);return true;}return super.mouseDragged(click,dx,dy);}
-    @Override public boolean mouseReleased(Click click){if(dragging>=0){dragging=-1;return true;}return super.mouseReleased(click);}
-    @Override public boolean shouldPause(){return false;}
-    @Override public void close(){PearlClient.config.save();if(client!=null)client.setScreen(null);}
+    @Override public boolean mouseDragged(MouseButtonEvent click,double dx,double dy){if(dragging>=0){updateDrag(click.x()-left,click.y()-top);return true;}return super.mouseDragged(click,dx,dy);}
+    @Override public boolean mouseReleased(MouseButtonEvent click){if(dragging>=0){dragging=-1;return true;}return super.mouseReleased(click);}
+    @Override public boolean isPauseScreen(){return false;}
+    @Override public void onClose(){PearlClient.config.save();if(minecraft!=null)minecraft.gui.setScreen(null);}
 }
