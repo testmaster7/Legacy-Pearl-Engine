@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "legacy_pearl_engine",
-  "version": "0.1.0+26.3",
+  "version": "0.1.0+1.21.5",
   "name": "Legacy Pearl Engine",
   "description": "A fully customizable 360-degree ender pearl tracking HUD for Minecraft Fabric. • https://discord.gg/1989xcpvp",
   "authors": [
@@ -23,8 +23,8 @@
   },
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": "26.3",
-    "java": ">=25",
+    "minecraft": "=1.21.5",
+    "java": ">=21",
     "fabric-api": "*"
   }
 }
