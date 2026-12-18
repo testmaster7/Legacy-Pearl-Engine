@@ -1,10 +1,33 @@
 # Legacy Pearl Engine
 
+Made by testmaster7 · [Discord](https://discord.gg/1989xcpvp) · [Latest release](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/tag/v2026.12.17)
+
 ## Fabric downloads
 
-Install one JAR for your Minecraft version with Fabric API. Remove the older copy first. Mod Menu is optional. Minecraft’s language setting selects English, Spanish, French, German or Japanese. English is the fallback.
+Choose one JAR for your exact Minecraft version. Remove any older copy from your mods folder. Install the matching [Fabric API](https://modrinth.com/mod/fabric-api). Use Java 21 for 1.21.x or Java 25 for 26.x.
 
-[26.4](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B26.4.jar) | [26.3](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B26.3.jar) | [26.2](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B26.2.jar) | [26.1.2](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B26.1.2.jar) | [26.1.1](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B26.1.1.jar) | [26.1](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B26.1.jar) | [1.21.11](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.11.jar) | [1.21.10](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.10.jar) | [1.21.9](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.9.jar) | [1.21.8](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.8.jar) | [1.21.7](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.7.jar) | [1.21.6](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.6.jar) | [1.21.5](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.5.jar) | [1.21.4](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.4.jar) | [1.21.3](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.3.jar) | [1.21.2](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.2.jar) | [1.21.1](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.1.jar) | [1.21](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.jar)
+[Mod Menu](https://modrinth.com/mod/modmenu) is optional. Open **Mods → Legacy Pearl Engine → Configure** to change settings. The interface follows Minecraft’s language setting for Spanish, French, German and Japanese, with English as the fallback.
+
+| Minecraft | Download |
+| --- | --- |
+| 26.4 | [Download 26.4](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B26.4.jar) |
+| 26.3 | [Download 26.3](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B26.3.jar) |
+| 26.2 | [Download 26.2](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B26.2.jar) |
+| 26.1.2 | [Download 26.1.2](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B26.1.2.jar) |
+| 26.1.1 | [Download 26.1.1](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B26.1.1.jar) |
+| 26.1 | [Download 26.1](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B26.1.jar) |
+| 1.21.11 | [Download 1.21.11](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.11.jar) |
+| 1.21.10 | [Download 1.21.10](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.10.jar) |
+| 1.21.9 | [Download 1.21.9](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.9.jar) |
+| 1.21.8 | [Download 1.21.8](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.8.jar) |
+| 1.21.7 | [Download 1.21.7](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.7.jar) |
+| 1.21.6 | [Download 1.21.6](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.6.jar) |
+| 1.21.5 | [Download 1.21.5](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.5.jar) |
+| 1.21.4 | [Download 1.21.4](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.4.jar) |
+| 1.21.3 | [Download 1.21.3](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.3.jar) |
+| 1.21.2 | [Download 1.21.2](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.2.jar) |
+| 1.21.1 | [Download 1.21.1](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.1.jar) |
+| 1.21 | [Download 1.21](https://github.com/testmaster7/Legacy-Pearl-Engine/releases/download/v2026.12.17/legacy-pearl-engine-0.1.1%2B1.21.jar) |
 
 A lightweight, fully customizable 360° ender pearl tracking HUD for Minecraft Fabric.
 
@@ -20,28 +43,10 @@ A lightweight, fully customizable 360° ender pearl tracking HUD for Minecraft F
 - Modern black and gold settings interface.
 - Live HUD preview.
 
-## Requirements
-
-- Minecraft 1.21.11
-- Fabric Loader 0.18.2 or newer
-- Fabric API
-- Java 21
-
-## Installation
-
-1. Download the latest release.
-2. Install Fabric and Fabric API.
-3. Place the downloaded JAR in your Minecraft mods folder.
-4. Launch Minecraft.
-
-Press P to open the settings menu.
-
 ## Community & Support
 
 Join our official Discord community for support,
 suggestions, updates and Minecraft PvP.
-
-https://discord.gg/1989xcpvp
 
 ## Compatibility
 
