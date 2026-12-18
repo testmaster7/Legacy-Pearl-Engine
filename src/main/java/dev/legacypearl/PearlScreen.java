@@ -29,7 +29,7 @@ final class PearlScreen extends Screen {
     }
     @Override protected void init(){
         left=(width-W)/2;top=(height-H)/2;dragging=-1;
-        hex=new TextFieldWidget(textRenderer,left+301,top+169,65,15,Text.literal("HEX color"));
+        hex=new TextFieldWidget(textRenderer,left+301,top+169,65,15,Text.literal(net.minecraft.client.resource.language.I18n.translate("legacy_pearl_engine.ui.1e56f1fe")));
         hex.setMaxLength(7);
         hex.setChangedListener(s->{if(!syncing && s.matches("#?[0-9a-fA-F]{6}")){
             setColor(Integer.parseInt(s.replace("#",""),16));loadHsb();
@@ -63,17 +63,17 @@ final class PearlScreen extends Screen {
     @Override public void render(DrawContext c,int mouseX,int mouseY,float delta){
         c.fill(0,0,width,height,0xd907080c);
         rounded(c,0,0,W,H,PANEL);fill(c,3,0,W-6,1,GOLD);
-        text(c,"LEGACY PEARL ENGINE",14,10,GOLD);text(c,"SETTINGS",328,10,MUTED);
+        text(c,"LEGACY PEARL ENGINE",14,10,GOLD);text(c,net.minecraft.client.resource.language.I18n.translate("legacy_pearl_engine.ui.8428ac23"),328,10,MUTED);
         fill(c,14,25,W-28,1,TRACK);
         PearlConfig p=cfg();
-        text(c,"TRACKER",14,32,MUTED);
-        toggle(c,"Enabled",44,p.enabled);toggle(c,"Show circle",63,p.circle);toggle(c,"Unknown owners",82,p.includeUnknown);
-        slider(c,"Circle radius",p.radius+" px",108,(p.radius-12)/52.0);
-        slider(c,"Arrow size",p.arrowSize+" px",134,(p.arrowSize-3)/9.0);
-        slider(c,"Max pearls",Integer.toString(p.maxPearls),160,(p.maxPearls-1)/2.0);
-        slider(c,"Landing hold",String.format(Locale.ROOT,"%.1f s",p.seconds),186,(p.seconds-.5)/4.5);
+        text(c,net.minecraft.client.resource.language.I18n.translate("legacy_pearl_engine.ui.eb2c6318"),14,32,MUTED);
+        toggle(c,net.minecraft.client.resource.language.I18n.translate("legacy_pearl_engine.ui.3482321"),44,p.enabled);toggle(c,net.minecraft.client.resource.language.I18n.translate("legacy_pearl_engine.ui.63080b33"),63,p.circle);toggle(c,net.minecraft.client.resource.language.I18n.translate("legacy_pearl_engine.ui.87d064d6"),82,p.includeUnknown);
+        slider(c,net.minecraft.client.resource.language.I18n.translate("legacy_pearl_engine.ui.47f13dc2"),p.radius+" px",108,(p.radius-12)/52.0);
+        slider(c,net.minecraft.client.resource.language.I18n.translate("legacy_pearl_engine.ui.c4255d8"),p.arrowSize+" px",134,(p.arrowSize-3)/9.0);
+        slider(c,net.minecraft.client.resource.language.I18n.translate("legacy_pearl_engine.ui.bb356349"),Integer.toString(p.maxPearls),160,(p.maxPearls-1)/2.0);
+        slider(c,net.minecraft.client.resource.language.I18n.translate("legacy_pearl_engine.ui.9daeb548"),String.format(Locale.ROOT,"%.1f s",p.seconds),186,(p.seconds-.5)/4.5);
         fill(c,196,32,1,176,TRACK);
-        rounded(c,205,32,171,77,CARD);text(c,"LIVE PREVIEW",211,37,MUTED);
+        rounded(c,205,32,171,77,CARD);text(c,net.minecraft.client.resource.language.I18n.translate("legacy_pearl_engine.ui.d90c0874"),211,37,MUTED);
         int px=left+291,py=top+76, r=(int)Math.round(12+15*(p.radius-12)/52.0);
         c.fill(px-4,py,px+5,py+1,WHITE);c.fill(px,py-4,px+1,py+5,WHITE);
         if(p.enabled){
@@ -86,7 +86,7 @@ final class PearlScreen extends Screen {
         for(int i=0;i<3;i++){
             int x=205+i*57;int col=i==0?p.active:i==1?p.landed:p.ring;
             rounded(c,x,116,55,18,i==selected?0xff454039:CARD);
-            rounded(c,x+4,121,7,8,rgb(col));text(c,NAMES[i],x+14,121,i==selected?GOLD:WHITE);
+            rounded(c,x+4,121,7,8,rgb(col));text(c,Lang.tr(NAMES[i]),x+14,121,i==selected?GOLD:WHITE);
         }
         for(int y=-R;y<=R;y+=2)for(int x=-R;x<=R;x+=2){int col=wheel[y+R][x+R];if(col!=0)fill(c,WX+x,WY+y,2,2,col);}
         int sx=WX+(int)Math.round(Math.cos(hue*Math.PI*2)*sat*R),sy=WY+(int)Math.round(Math.sin(hue*Math.PI*2)*sat*R);
@@ -94,10 +94,10 @@ final class PearlScreen extends Screen {
         for(int y=0;y<BH;y++)fill(c,BX,BY+y,10,1,Color.HSBtoRGB(hue,sat,1-y/(float)(BH-1)));
         int vy=BY+Math.round((1-brightness)*(BH-1));fill(c,BX-2,vy,14,1,WHITE);
         rounded(c,301,145,65,16,rgb(color()));text(c,"HEX",301,160,MUTED);
-        text(c,"Brightness",270,202,MUTED);
+        text(c,net.minecraft.client.resource.language.I18n.translate("legacy_pearl_engine.ui.9d740871"),270,202,MUTED);
         fill(c,14,214,W-28,1,TRACK);
-        rounded(c,14,221,78,17,hit(mouseX-left,mouseY-top,14,221,78,17)?TRACK:CARD);centered(c,"Reset",53,226,WHITE);
-        rounded(c,298,221,78,17,hit(mouseX-left,mouseY-top,298,221,78,17)?0xfff2d598:GOLD);centered(c,"Done",337,226,0xff211b13);
+        rounded(c,14,221,78,17,hit(mouseX-left,mouseY-top,14,221,78,17)?TRACK:CARD);centered(c,net.minecraft.client.resource.language.I18n.translate("legacy_pearl_engine.ui.4b32d2f"),53,226,WHITE);
+        rounded(c,298,221,78,17,hit(mouseX-left,mouseY-top,298,221,78,17)?0xfff2d598:GOLD);centered(c,net.minecraft.client.resource.language.I18n.translate("legacy_pearl_engine.ui.2097a2"),337,226,0xff211b13);
         super.render(c,mouseX,mouseY,delta);
     }
     private void updateDrag(double x,double y){

@@ -1,1 +1,21 @@
-{"key.legacy_pearl_engine.settings":"Open Pearl Settings","key.category.legacy_pearl_engine.controls":"Legacy Pearl Engine"}
+{
+  "key.legacy_pearl_engine.settings": "Open Pearl Settings",
+  "key.category.legacy_pearl_engine.controls": "Legacy Pearl Engine",
+  "legacy_pearl_engine.ui.47f13dc2": "Circle radius",
+  "legacy_pearl_engine.ui.eb2c6318": "TRACKER",
+  "legacy_pearl_engine.ui.8428ac23": "SETTINGS",
+  "legacy_pearl_engine.ui.7851a8f0": "Circle",
+  "legacy_pearl_engine.ui.2097a2": "Done",
+  "legacy_pearl_engine.ui.1e56f1fe": "HEX color",
+  "legacy_pearl_engine.ui.873abbea": "Landed",
+  "legacy_pearl_engine.ui.63080b33": "Show circle",
+  "legacy_pearl_engine.ui.d90c0874": "LIVE PREVIEW",
+  "legacy_pearl_engine.ui.87d064d6": "Unknown owners",
+  "legacy_pearl_engine.ui.4b32d2f": "Reset",
+  "legacy_pearl_engine.ui.3b3ddbab": "In flight",
+  "legacy_pearl_engine.ui.3482321": "Enabled",
+  "legacy_pearl_engine.ui.c4255d8": "Arrow size",
+  "legacy_pearl_engine.ui.9daeb548": "Landing hold",
+  "legacy_pearl_engine.ui.9d740871": "Brightness",
+  "legacy_pearl_engine.ui.bb356349": "Max pearls"
+}
